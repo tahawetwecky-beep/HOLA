@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <!-- Mobile PWA Meta Tags & Safe Area -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="HOLA">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#C5A7D6">
+    <title>HOLA — By Heba</title>
+
+    <!-- Inline Apple Touch Icon (HOLA Motif SVG Data URI) -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23C5A7D6'/%3E%3Cpath d='M54 44 C64 46 66 56 64 76 C62 84 74 88 86 78 C92 72 96 60 96 44 L106 44 C106 72 104 98 106 116 L90 116 C92 98 92 86 80 86 C68 86 64 98 66 116 L50 116 C54 96 54 68 50 44 Z' fill='%23F8E89A'/%3E%3Cg transform='translate(106,80)'%3E%3Cellipse cx='14' cy='-22' rx='7' ry='16' transform='rotate(28)' fill='%23FFFDF0'/%3E%3Cellipse cx='25' cy='-6' rx='7' ry='16' transform='rotate(72)' fill='%23FFFDF0'/%3E%3Cellipse cx='22' cy='14' rx='7' ry='16' transform='rotate(118)' fill='%23FFFDF0'/%3E%3Cellipse cx='6' cy='25' rx='7' ry='15' transform='rotate(162)' fill='%23FFFDF0'/%3E%3Ccircle cx='0' cy='0' r='8' fill='%238A656B'/%3E%3C/g%3E%3Ctext x='96' y='154' text-anchor='middle' font-family='Georgia,serif' font-weight='900' font-size='34' fill='%23FFFDF0' letter-spacing='2'%3EHOLA%3C/text%3E%3Ctext x='96' y='172' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='13' fill='%23F8E89A'%3EBy Heba%3C/text%3E%3C/svg%3E">
+
+    <!-- Inline PWA Manifest (Data URI) -->
+    <link rel="manifest" href='data:application/manifest+json,{"name":"HOLA — By Heba","short_name":"HOLA","description":"Business Control Dashboard for HOLA By Heba","start_url":".","display":"standalone","background_color":"#F7F2FA","theme_color":"#C5A7D6","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22%3E%3Crect width=%22192%22 height=%22192%22 rx=%2242%22 fill=%22%23C5A7D6%22/%3E%3Cpath d=%22M54 44 C64 46 66 56 64 76 C62 84 74 88 86 78 C92 72 96 60 96 44 L106 44 C106 72 104 98 106 116 L90 116 C92 98 92 86 80 86 C68 86 64 98 66 116 L50 116 C54 96 54 68 50 44 Z%22 fill=%22%23F8E89A%22/%3E%3Cg transform=%22translate(106,80)%22%3E%3Cellipse cx=%2214%22 cy=%22-22%22 rx=%227%22 ry=%2216%22 transform=%22rotate(28)%22 fill=%22%23FFFDF0%22/%3E%3Cellipse cx=%2225%22 cy=%22-6%22 rx=%227%22 ry=%2216%22 transform=%22rotate(72)%22 fill=%22%23FFFDF0%22/%3E%3Cellipse cx=%2222%22 cy=%2214%22 rx=%227%22 ry=%2216%22 transform=%22rotate(118)%22 fill=%22%23FFFDF0%22/%3E%3Cellipse cx=%226%22 cy=%2225%22 rx=%227%22 ry=%2215%22 transform=%22rotate(162)%22 fill=%22%23FFFDF0%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%228%22 fill=%22%238A656B%22/%3E%3C/g%3E%3Ctext x=%2296%22 y=%22154%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-weight=%22900%22 font-size=%2234%22 fill=%22%23FFFDF0%22 letter-spacing=%222%22%3EHOLA%3C/text%3E%3Ctext x=%2296%22 y=%22172%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-style=%22italic%22 font-size=%2213%22 fill=%22%23F8E89A%22%3EBy Heba%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}'>
+
+    <!-- Google Fonts: Fraunces (Retro Display) + Plus Jakarta Sans (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+                    },
+                    colors: {
+                        hola: {
+                            lilac: '#C5A7D6',
+                            lilacDark: '#A882BF',
+                            bg: '#F7F2FA',
+                            cream: '#FFFDF0',
+                            card: '#FFFDF5',
+                            plum: '#3A2B42',
+                            plumMuted: '#6E547D',
+                            yellow: '#F8E89A',
+                            cocoa: '#8A656B',
+                            darkBg: '#1E1624',
+                            darkCard: '#2A1F33',
+                            darkBorder: '#3D2E4A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome & Chart.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+        .font-display { font-family: 'Fraunces', Georgia, serif; }
+
+        /* Safe Area Utilities */
+        .pt-safe { padding-top: max(env(safe-area-inset-top), 0.75rem); }
+        .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0.65rem); }
+        .main-pb { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+
+        /* Hide scrollbars on horizontal filter pills */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Smooth Bottom Sheet Animation */
+        .sheet-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+        .sheet-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .sheet-panel {
+            transform: translateY(100%);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .sheet-overlay.open .sheet-panel {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-hola-bg text-hola-plum dark:bg-hola-darkBg dark:text-hola-cream min-h-screen transition-colors duration-200">
+
+    <!-- Mobile App Shell Container -->
+    <div class="max-w-lg mx-auto min-h-screen bg-hola-bg dark:bg-hola-darkBg shadow-2xl relative flex flex-col">
+
+        <!-- Sticky Top App Bar -->
+        <header class="sticky top-0 z-30 bg-hola-lilac/90 dark:bg-hola-darkCard/95 backdrop-blur-md border-b border-hola-cocoa/15 dark:border-hola-darkBorder px-4 pb-3 pt-safe flex items-center justify-between gap-2 shadow-sm">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <!-- Inline SVG Recreating HOLA Daisy-H Logo -->
+                <div class="w-10 h-10 rounded-xl bg-hola-lilac border border-hola-cream/60 shadow-inner flex items-center justify-center shrink-0 overflow-hidden">
+                    <svg viewBox="0 0 100 100" class="w-9 h-9" aria-label="HOLA logo">
+                        <!-- Retro wavy butter yellow H -->
+                        <path d="M22 18 C30 20 32 28 30 44 C29 50 38 54 46 46 C50 41 53 32 53 18 L61 18 C61 40 60 60 61 76 L49 76 C50 62 50 52 41 52 C32 52 30 62 31 76 L19 76 C22 60 22 38 19 18 Z" fill="#F8E89A"/>
+                        <!-- Cream Daisy Petals -->
+                        <g transform="translate(61,47)">
+                            <ellipse cx="10" cy="-16" rx="5.5" ry="12" transform="rotate(28)" fill="#FFFDF0"/>
+                            <ellipse cx="19" cy="-4" rx="5.5" ry="12" transform="rotate(72)" fill="#FFFDF0"/>
+                            <ellipse cx="16" cy="11" rx="5.5" ry="12" transform="rotate(118)" fill="#FFFDF0"/>
+                            <ellipse cx="4" cy="19" rx="5.5" ry="11" transform="rotate(162)" fill="#FFFDF0"/>
+                            <!-- Dusty brown center -->
+                            <circle cx="0" cy="0" r="6" fill="#8A656B"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-baseline gap-1.5">
+                        <h1 class="font-display text-lg font-extrabold tracking-wide leading-none text-hola-cream">HOLA</h1>
+                        <span class="font-display italic text-[11px] text-hola-yellow">By Heba</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-[10px] text-hola-plum/85 dark:text-hola-cream/70 mt-0.5">
+                        <span id="syncDot" class="w-2 h-2 rounded-full bg-hola-yellow shrink-0"></span>
+                        <span id="headerWorkspace" class="font-mono font-semibold truncate">hola-hq</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="currencyToggleBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[10px] font-bold bg-hola-cream/90 text-hola-plum dark:bg-hola-plum/60 dark:text-hola-yellow border border-hola-cocoa/15 active:scale-95 transition">
+                    <span id="currencyBadge">EGP</span>
+                </button>
+                <button id="themeToggleBtn" type="button" class="w-9 h-9 rounded-xl bg-hola-cream/90 text-hola-plum dark:bg-hola-plum/60 dark:text-hola-yellow border border-hola-cocoa/15 flex items-center justify-center active:scale-95 transition" aria-label="Toggle theme">
+                    <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Scrollable Main Content -->
+        <main class="flex-1 px-4 pt-4 main-pb space-y-4">
+
+            <!-- Toast Container -->
+            <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
+
+            <!-- 1. HOME / OVERVIEW VIEW -->
+            <section id="view-home" class="view-panel space-y-4">
+                <!-- Greeting & Partner Chip -->
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-[11px] font-medium text-hola-plumMuted dark:text-hola-lilac">By Heba — Business Control</p>
+                        <h2 class="font-display text-xl font-bold tracking-tight text-hola-plum dark:text-hola-cream">Overview</h2>
+                    </div>
+                    <div class="px-3 py-1 rounded-full bg-hola-yellow/60 dark:bg-hola-yellow/20 text-hola-plum dark:text-hola-yellow border border-hola-cocoa/15 text-[11px] font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-sparkles text-[10px]"></i>
+                        <span id="headerPartner">Partner</span>
+                    </div>
+                </div>
+
+                <!-- Compact Filter Pills (Date Range & Channel) -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5" id="homeDatePills">
+                    <button data-range="ALL" class="range-pill px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap bg-hola-plum text-hola-cream dark:bg-hola-lilac dark:text-hola-plum">All Time</button>
+                    <button data-range="MONTH" class="range-pill px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap bg-hola-card dark:bg-hola-darkCard border border-hola-cocoa/20 dark:border-hola-darkBorder text-hola-plumMuted dark:text-hola-cream/80">This Month</button>
+                    <button data-range="WEEK" class="range-pill px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap bg-hola-card dark:bg-hola-darkCard border border-hola-cocoa/20 dark:border-hola-darkBorder text-hola-plumMuted dark:text-hola-cream/80">Last 7 Days</button>
+                </div>
+
+                <!-- 2x2 Hero KPI Grid -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-gradient-to-br from-hola-card to-[#EFE4F6] dark:from-hola-darkCard dark:to-[#352640] rounded-2xl p-3.5 border border-hola-lilac/40 dark:border-hola-darkBorder shadow-sm">
+                        <div class="flex items-center justify-between text-[11px] font-semibold text-hola-plumMuted dark:text-hola-lilac">
+                            <span>Total Revenue</span>
+                            <i class="fa-solid fa-sack-dollar text-hola-lilacDark dark:text-hola-yellow"></i>
+                        </div>
+                        <div id="kpiRev" class="font-display text-lg font-extrabold mt-1.5 truncate text-hola-plum dark:text-hola-cream">0</div>
+                        <div id="kpiOrdersCount" class="text-[10px] text-hola-cocoa dark:text-hola-cream/60 mt-0.5">0 orders</div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-hola-card to-[#FBF5D6] dark:from-hola-darkCard dark:to-[#332B24] rounded-2xl p-3.5 border border-hola-yellow/70 dark:border-hola-darkBorder shadow-sm">
+                        <div class="flex items-center justify-between text-[11px] font-semibold text-hola-plumMuted dark:text-hola-yellow">
+                            <span>Net Profit</span>
+                            <i class="fa-solid fa-chart-pie text-hola-cocoa dark:text-hola-yellow"></i>
+                        </div>
+                        <div id="kpiProfit" class="font-display text-lg font-extrabold mt-1.5 truncate text-hola-plum dark:text-hola-cream">0</div>
+                        <div id="kpiCostsSub" class="text-[10px] text-hola-cocoa dark:text-hola-cream/60 mt-0.5">Costs: 0</div>
+                    </div>
+
+                    <div class="bg-hola-card dark:bg-hola-darkCard rounded-2xl p-3.5 border border-hola-cocoa/15 dark:border-hola-darkBorder shadow-sm">
+                        <div class="flex items-center justify-between text-[11px] font-semibold text-hola-plumMuted dark:text-hola-lilac">
+                            <span>Net Margin %</span>
+                            <i class="fa-solid fa-percent text-hola-cocoa"></i>
+                        </div>
+                        <div id="kpiMargin" class="font-display text-lg font-extrabold mt-1.5 text-hola-plum dark:text-hola-cream">0.0%</div>
+                        <div class="text-[10px] text-hola-cocoa dark:text-hola-cream/60 mt-0.5">Goal &ge; 25%</div>
+                    </div>
+
+                    <div class="bg-hola-card dark:bg-hola-darkCard rounded-2xl p-3.5 border border-hola-cocoa/15 dark:border-hola-darkBorder shadow-sm">
+                        <div class="flex items-center justify-between text-[11px] font-semibold text-hola-plumMuted dark:text-hola-lilac">
+                            <span>Cash Balance</span>
+                            <i class="fa-solid fa-wallet text-hola-lilacDark dark:text-hola-lilac"></i>
+                        </div>
+                        <div id="kpiCash" class="font-display text-lg font-extrabold mt-1.5 truncate text-hola-plum dark:text-hola-cream">0</div>
+                        <div class="text-[10px] text-hola-cocoa dark:text-hola-cream/60 mt-0.5">Paid In &minus; Out</div>
+                    </div>
+                </div>
+
+                <!-- Control Alerts Strip -->
+                <div id="homeAlertsBox" class="hidden space-y-1.5"></div>
+
+                <!-- Chart 1: Revenue vs Expenses -->
+                <div class="bg-hola-card dark:bg-hola-darkCard rounded-2xl p-4 border border-hola-cocoa/15 dark:border-hola-darkBorder shadow-sm">
+                    <h3 class="text-[11px] font-bold uppercase tracking-wider text-hola-plumMuted dark:text-hola-lilac mb-3">Revenue vs. Expenses</h3>
+                    <div class="h-48 relative">
+                        <canvas id="revExpChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Revenue by Channel -->
+                <div class="bg-hola-card dark:bg-hola-darkCard rounded-2xl p-4 border border-hola-cocoa/15 dark:border-hola-darkBorder shadow-sm">
+                    <h3 class="text-[11px] font-bold uppercase tracking-wider text-hola-plumMuted dark:text-hola-lilac mb-3">Revenue by Channel</h3>
+                    <div class="h-44 relative">
+                        <canvas id="channelChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Feed -->
+                <div class="bg-hola-card dark:bg-hola-darkCard rounded-2xl p-4 border border-hola-cocoa/15 dark:border-hola-darkBorder shadow-sm">
+                    <h3 class="text-[11px] font-bold uppercase tracking-wider text-hola-plumMuted dark:text-hola-lilac mb-3">Recent Activity</h3>
+                    <div id="recentActivityList" class="space-y-2.5 text-xs">
+                        <p class="text-hola-cocoa/70 text-center py-2">Tap + to log your first HOLA entry.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. SALES & ORDERS VIEW -->
+            <section id="view-sales" class="view-panel hidden space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-display text-xl font-bold">Sales & Orders</h2>
+                    <button onclick="window.openSaleSheet()" class="px-3 py-1.5 rounded-xl bg-hola-lilac text-hola-plum text-xs font-bold shadow-sm active:scale-95 transition">
+                        <i class="fa-solid fa-plus mr-1"></i> Order
+                    </button>
+                </div>
+
+                <!-- Search -->
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-hola-cocoa text-xs"></i>
+                    <input id="salesSearch" type="text" placeholder="Search order ID, SKU, or note..." class="w-full pl-9 pr-3 py-2.5 text-sm rounded-xl bg-hola-card dark:bg-hola-darkCard border border-hola-cocoa/20 dark:border-hola-darkBorder focus:outline-none focus:ring-2 focus:ring-hola-lilac">
+                </div>
+
+                <!-- Channel Filter Pills -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="salesChannelPills">
+                    <button data-ch="ALL" class="ch-pill active px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-hola-plum text-hola-cream dark:bg-hola-lilac dark:text-hola-plum">All</button>
+                    <button data-ch="Instagram" class="ch-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-hola-card dark:bg-hola-darkCard border border-hola-cocoa/20 dark:border-hola-darkBorder text-hola-plumMuted dark:text-hola-cream/80">IG</button>
+                    <button data-ch="Facebook" class="ch-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-hola-card dark:bg-hola-darkCard border border-hola-cocoa/20 dark:border-hola-darkBorder text-hola-plumMuted dark:text-hola-cream/80">FB</button>
+                    <button data-ch="TikTok" class="ch-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-hola-card dark:bg-hola-darkCard border border-hola-cocoa/20 dark:border-hola-darkBorder text-hola-plumMuted dark:text-hola-cream/80">TikTok</button>
+                    <button data-ch="Website" class="ch-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-hola-card dark:bg-hola-darkCard border border-hola-cocoa/20 dark:border-hola-darkBorder text-hola-plumMuted dark:text-hola-cream/80">Web</button>
+                    <button data-ch="Direct" class="ch-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-hola-card dark:bg-hola-darkCard border border-hola-cocoa/20 dark:border-hola-darkBorder text-hola-plumMuted dark:text-hola-cream/80">Direct</button>
+                </div>
+
+                <!-- Mobile Sales Cards -->
+                <div id="salesCardList" class="space-y-3"></div>
+            </section>
+
+            <!-- 3. EXPENSES & RESTOCKS VIEW -->
+            <section id="view-expenses" class="view-panel hidden space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-display text-xl font-bold">Expenses & Restocks</h2>
+                    <button onclick="window.openExpenseSheet()" class="px-3 py-1.5 rounded-xl bg-hola-cocoa text-hola-cream text-xs font-bold shadow-sm active:scale-95 transition">
+                        <i class="fa-solid fa-plus mr-1"></i> Expense
+                    </button>
+                </div>
+
+                <!-- Partner Reconciliation Summary -->
+                <div class="bg-gradient-to-br from-hola-card to-[#EFE4F6] dark:from-hola-darkCard dark:to-[#352640] rounded-2xl p-3.5 border border-hola-lilac/40 dark:border-hola-darkBorder shadow-sm">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-hola-plumMuted dark:text-hola-lilac mb-2">Partner Reconciliation (Paid Out of Pocket)</div>
+                    <div id="partnerReconList" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Search -->
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-hola-cocoa text-xs"></i>
+                    <input id="expensesSearch" type="text" placeholder="Search description, category, paid by..." class="w-full pl-9 pr-3 py-2.5 text-sm rounded-xl bg-hola-card dark:bg-hola-darkCard border border-hola-cocoa/20 dark:border-hola-darkBorder focus:outline-none focus:ring-2 focus:ring-hola-lilac">
+                </div>
+
+                <!-- Mobile Expense Cards -->
+                <div id="expensesCardList" class="space-y-3"></div>
+            </section>
+
+            <!-- 4. SKU MASTER VIEW -->
+            <section id="view-skus" class="view-panel hidden space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-display text-xl font-bold">SKU Master</h2>
+                    <button onclick="window.openSkuSheet()" class="px-3 py-1.5 rounded-xl bg-hola-yellow text-hola-plum text-xs font-bold shadow-sm active:scale-95 transition">
+                        <i class="fa-solid fa-plus mr-1"></i> SKU
+                    </button>
+                </div>
+
+                <!-- Mobile SKU Cards -->
+                <div id="skusCardList" class="space-y-3"></div>
+            </section>
+
+            <!-- 5. SETTINGS & PARTNER VIEW -->
+            <section id="view-settings" class="view-panel hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-display text-xl font-bold">Settings & Partner</h2>
+                </div>
+
+                <!-- HOLA Brand Card -->
+                <div class="bg-hola-lilac rounded-2xl p-4 flex items-center gap-4 shadow-sm border border-hola-cocoa/15">
+                    <div class="w-16 h-16 rounded-2xl bg-hola-lilac flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 120 120" class="w-16 h-16">
+                            <path d="M26 20 C34 22 36 30 34 46 C33 52 42 56 50 48 C54 43 57 34 57 20 L65 20 C65 42 64 62 65 78 L53 78 C54 64 54 54 45 54 C36 54 34 64 35 78 L23 78 C26 62 26 40 23 20 Z" fill="#F8E89A"/>
+                            <g transform="translate(65,49)">
+                                <ellipse cx="10" cy="-16" rx="5.5" ry="12" transform="rotate(28)" fill="#FFFDF0"/>
+                                <ellipse cx="19" cy="-4" rx="5.5" ry="12" transform="rotate(72)" fill="#FFFDF0"/>
+                                <ellipse cx="16" cy="11" rx="5.5" ry="12" transform="rotate(118)" fill="#FFFDF0"/>
+                                <ellipse cx="4" cy="19" rx="5.5" ry="11" transform="rotate(162)" fill="#FFFDF0"/>
+                                <circle cx="0" cy="0" r="6" fill="#8A656B"/>
+                            </g>
+                            <text x="60" y="99" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="22" fill="#FFFDF0" letter-spacing="1.5">HOLA</text>
+                            <text x="60" y="112" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="10" fill="#F8E89A">By Heba</text>
+                        </svg>
+                    </div>
+                    <div class="text-hola-plum">
+                        <div class="font-display font-extrabold text-lg leading-tight">HOLA — By Heba</div>
+                        <div class="text-xs font-medium text-hola-plum/80 mt-0.5">Collaborative Business Control</div>
+                        <div class="text-[10px] font-semibold text-hola-cream mt-1">Real-time Partner Sync Enabled</div>
+                    </div>
+                </div>
+
+                <!-- Partner Profile & Workspace -->
+                <div class="bg-hola-card dark:bg-hola-darkCard rounded-2xl p-4 border border-hola-cocoa/15 dark:border-hola-darkBorder shadow-sm space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-hola-plumMuted dark:text-hola-lilac mb-1.5">Your Display Name</label>
+                        <div class="flex gap-2">
+                            <input id="setPartnerName" type="text" placeholder="e.g., Heba" class="flex-1 px-3 py-2.5 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                            <button id="saveNameBtn" class="px-4 py-2.5 rounded-xl bg-hola-plum text-hola-cream dark:bg-hola-lilac dark:text-hola-plum text-xs font-bold active:scale-95 transition">Save</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-hola-plumMuted dark:text-hola-lilac mb-1.5">Shared Workspace Code</label>
+                        <div class="flex gap-2">
+                            <input id="setWorkspaceCode" type="text" class="flex-1 px-3 py-2.5 text-sm font-mono rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                            <button id="copyWsBtn" class="px-3 py-2.5 rounded-xl bg-hola-yellow text-hola-plum text-xs font-bold" title="Copy Code"><i class="fa-regular fa-copy"></i></button>
+                            <button id="joinWsBtn" class="px-4 py-2.5 rounded-xl bg-hola-lilac text-hola-plum text-xs font-bold active:scale-95 transition">Join</button>
+                        </div>
+                        <p class="text-[11px] text-hola-cocoa dark:text-hola-cream/60 mt-1">Share this code with your partner so both phones stay synced live.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-hola-plumMuted dark:text-hola-lilac mb-1.5">Default Currency</label>
+                        <select id="setCurrency" class="w-full px-3 py-2.5 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-hola-card dark:bg-hola-darkCard">
+                            <option value="EGP">EGP (Egyptian Pound)</option>
+                            <option value="USD">USD (US Dollar)</option>
+                            <option value="SAR">SAR (Saudi Riyal)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Data Tools & Exports -->
+                <div class="bg-hola-card dark:bg-hola-darkCard rounded-2xl p-4 border border-hola-cocoa/15 dark:border-hola-darkBorder shadow-sm space-y-3">
+                    <h3 class="text-[11px] font-bold uppercase tracking-wider text-hola-plumMuted dark:text-hola-lilac">Data, Exports & Sample Catalog</h3>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button id="exportSalesBtn" class="py-2.5 px-3 rounded-xl bg-hola-plum text-hola-cream text-xs font-semibold active:scale-95 transition"><i class="fa-solid fa-file-csv mr-1"></i> Sales CSV</button>
+                        <button id="exportExpBtn" class="py-2.5 px-3 rounded-xl bg-hola-plum text-hola-cream text-xs font-semibold active:scale-95 transition"><i class="fa-solid fa-file-csv mr-1"></i> Expenses CSV</button>
+                        <button id="exportSkusBtn" class="py-2.5 px-3 rounded-xl bg-hola-plum text-hola-cream text-xs font-semibold active:scale-95 transition"><i class="fa-solid fa-file-csv mr-1"></i> SKUs CSV</button>
+                        <button id="exportJsonBtn" class="py-2.5 px-3 rounded-xl bg-hola-lilac text-hola-plum text-xs font-bold active:scale-95 transition"><i class="fa-solid fa-download mr-1"></i> JSON Backup</button>
+                    </div>
+                    <button id="loadSampleBtn" class="w-full py-2.5 rounded-xl bg-hola-yellow text-hola-plum text-xs font-bold active:scale-95 transition">
+                        <i class="fa-solid fa-flask mr-1"></i> Load Sample Cosmetics Data
+                    </button>
+                </div>
+
+                <!-- Install Guide Card -->
+                <div class="bg-hola-card dark:bg-hola-darkCard rounded-2xl p-4 border border-hola-cocoa/15 dark:border-hola-darkBorder text-[11px] text-hola-plumMuted dark:text-hola-cream/75 space-y-1.5">
+                    <div class="font-bold text-hola-plum dark:text-hola-yellow"><i class="fa-solid fa-mobile-screen-button mr-1"></i> Add HOLA to Your Home Screen</div>
+                    <div><strong>iPhone (Safari):</strong> Tap the <em>Share</em> icon &rarr; <em>Add to Home Screen</em>.</div>
+                    <div><strong>Android (Chrome):</strong> Tap the <em>Menu (&#8942;)</em> &rarr; <em>Install App</em> or <em>Add to Home Screen</em>.</div>
+                    <div class="pt-1 text-[10px] opacity-80"><strong>Auth UID:</strong> <span id="fullUidText" class="font-mono break-all">Loading...</span></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Center Floating Quick-Add (+) Button -->
+        <button id="fabBtn" type="button" aria-label="Quick Add" class="fixed left-1/2 -translate-x-1/2 z-40 w-14 h-14 rounded-full bg-hola-lilac border-4 border-hola-yellow text-hola-plum shadow-xl shadow-hola-lilac/40 flex items-center justify-center text-xl active:scale-90 transition" style="bottom: calc(2.15rem + env(safe-area-inset-bottom));">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+
+        <!-- Fixed Bottom Navigation Bar (5 Tabs with space for center FAB) -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg z-30 bg-hola-card/95 dark:bg-hola-darkCard/95 backdrop-blur-md border-t border-hola-cocoa/15 dark:border-hola-darkBorder pb-safe px-1 pt-1.5 grid grid-cols-5 items-center">
+            <button data-view="home" class="tab-btn active flex flex-col items-center gap-0.5 py-1.5 text-hola-plum dark:text-hola-yellow">
+                <i class="fa-solid fa-house text-base"></i>
+                <span class="text-[10px] font-bold">Home</span>
+            </button>
+            <button data-view="sales" class="tab-btn flex flex-col items-center gap-0.5 py-1.5 text-hola-cocoa/70 dark:text-hola-cream/50">
+                <i class="fa-solid fa-bag-shopping text-base"></i>
+                <span class="text-[10px] font-semibold">Sales</span>
+            </button>
+            <button data-view="expenses" class="tab-btn flex flex-col items-center gap-0.5 py-1.5 pt-5 text-hola-cocoa/70 dark:text-hola-cream/50">
+                <span class="text-[10px] font-semibold">Expenses</span>
+            </button>
+            <button data-view="skus" class="tab-btn flex flex-col items-center gap-0.5 py-1.5 text-hola-cocoa/70 dark:text-hola-cream/50">
+                <i class="fa-solid fa-boxes-stacked text-base"></i>
+                <span class="text-[10px] font-semibold">SKUs</span>
+            </button>
+            <button data-view="settings" class="tab-btn flex flex-col items-center gap-0.5 py-1.5 text-hola-cocoa/70 dark:text-hola-cream/50">
+                <i class="fa-solid fa-gear text-base"></i>
+                <span class="text-[10px] font-semibold">Settings</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- QUICK-ADD CHOOSER BOTTOM SHEET -->
+    <div id="quickAddSheet" class="sheet-overlay fixed inset-0 z-50 bg-hola-plum/50 flex items-end justify-center">
+        <div class="sheet-panel w-full max-w-lg bg-hola-card dark:bg-hola-darkCard rounded-t-3xl p-5 pb-safe space-y-3 border-t border-hola-lilac/40">
+            <div class="w-10 h-1 bg-hola-lilac/60 rounded-full mx-auto mb-1"></div>
+            <h3 class="font-display text-base font-bold text-center">Quick Add</h3>
+            <div class="grid grid-cols-3 gap-3 pt-1 pb-2">
+                <button onclick="window.closeSheet('quickAddSheet'); window.openSaleSheet();" class="p-4 rounded-2xl bg-hola-lilac/35 dark:bg-hola-lilac/20 text-hola-plum dark:text-hola-cream flex flex-col items-center gap-2 active:scale-95 transition">
+                    <i class="fa-solid fa-bag-shopping text-xl text-hola-plum dark:text-hola-lilac"></i>
+                    <span class="text-xs font-bold">New Sale</span>
+                </button>
+                <button onclick="window.closeSheet('quickAddSheet'); window.openExpenseSheet();" class="p-4 rounded-2xl bg-hola-cocoa/15 dark:bg-hola-cocoa/25 text-hola-plum dark:text-hola-cream flex flex-col items-center gap-2 active:scale-95 transition">
+                    <i class="fa-solid fa-receipt text-xl text-hola-cocoa dark:text-hola-yellow"></i>
+                    <span class="text-xs font-bold">Expense</span>
+                </button>
+                <button onclick="window.closeSheet('quickAddSheet'); window.openSkuSheet();" class="p-4 rounded-2xl bg-hola-yellow/55 dark:bg-hola-yellow/20 text-hola-plum dark:text-hola-yellow flex flex-col items-center gap-2 active:scale-95 transition">
+                    <i class="fa-solid fa-box-open text-xl"></i>
+                    <span class="text-xs font-bold">New SKU</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SALE FORM BOTTOM SHEET -->
+    <div id="saleSheet" class="sheet-overlay fixed inset-0 z-50 bg-hola-plum/50 flex items-end justify-center">
+        <form id="saleForm" class="sheet-panel w-full max-w-lg max-h-[90vh] overflow-y-auto bg-hola-card dark:bg-hola-darkCard rounded-t-3xl p-5 pb-safe space-y-3 border-t border-hola-lilac/40">
+            <div class="flex items-center justify-between">
+                <h3 id="saleSheetTitle" class="font-display text-lg font-bold">Add Order</h3>
+                <button type="button" onclick="window.closeSheet('saleSheet')" class="w-8 h-8 rounded-full bg-hola-bg dark:bg-hola-darkBg flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input type="hidden" id="saleEditId">
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Date</label>
+                    <input id="saleDate" type="date" required class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Order ID</label>
+                    <input id="saleOrderId" type="text" required placeholder="HOLA-101" class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Channel</label>
+                    <select id="saleChannel" class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-hola-card dark:bg-hola-darkCard">
+                        <option>Instagram</option><option>Facebook</option><option>TikTok</option><option>Website</option><option>Direct</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Status</label>
+                    <select id="saleStatus" class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-hola-card dark:bg-hola-darkCard">
+                        <option value="Paid">Paid</option><option value="Pending">Pending</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">SKU Product</label>
+                <select id="saleSku" required class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-hola-card dark:bg-hola-darkCard"></select>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Qty</label>
+                    <input id="saleQty" type="number" min="1" value="1" required class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Unit Price</label>
+                    <input id="salePrice" type="number" step="0.01" min="0" required class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Discount</label>
+                    <input id="saleDiscount" type="number" step="0.01" min="0" value="0" class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                </div>
+            </div>
+            <input id="saleNotes" type="text" placeholder="Customer or promo note..." class="w-full px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+            <div class="p-2.5 rounded-xl bg-hola-bg dark:bg-hola-darkBg flex justify-between text-xs border border-hola-cocoa/10">
+                <span>Rev: <strong id="prevRev">0</strong></span>
+                <span>COGS: <strong id="prevCogs">0</strong></span>
+                <span class="text-hola-plumMuted dark:text-hola-yellow">Margin: <strong id="prevMargin">0</strong></span>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-hola-lilac text-hola-plum font-bold text-sm shadow-sm active:scale-95 transition">Save Order</button>
+        </form>
+    </div>
+
+    <!-- EXPENSE FORM BOTTOM SHEET -->
+    <div id="expenseSheet" class="sheet-overlay fixed inset-0 z-50 bg-hola-plum/50 flex items-end justify-center">
+        <form id="expenseForm" class="sheet-panel w-full max-w-lg max-h-[90vh] overflow-y-auto bg-hola-card dark:bg-hola-darkCard rounded-t-3xl p-5 pb-safe space-y-3 border-t border-hola-lilac/40">
+            <div class="flex items-center justify-between">
+                <h3 id="expenseSheetTitle" class="font-display text-lg font-bold">Add Expense</h3>
+                <button type="button" onclick="window.closeSheet('expenseSheet')" class="w-8 h-8 rounded-full bg-hola-bg dark:bg-hola-darkBg flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input type="hidden" id="expEditId">
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Date</label>
+                    <input id="expDate" type="date" required class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Category</label>
+                    <select id="expCategory" class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-hola-card dark:bg-hola-darkCard">
+                        <option>COGS</option><option>Ads</option><option>Packaging</option><option>Delivery</option><option>Tools</option><option>Other</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Description</label>
+                <input id="expDesc" type="text" required placeholder="e.g., IG Ads or Cream Jars" class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Amount</label>
+                    <input id="expAmount" type="number" step="0.01" min="0" required class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Paid By</label>
+                    <input id="expPaidBy" type="text" required placeholder="Heba / Partner" class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                </div>
+            </div>
+            <select id="expStatus" class="w-full px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-hola-card dark:bg-hola-darkCard">
+                <option value="Paid">Paid</option><option value="Pending">Pending</option>
+            </select>
+            <button type="submit" class="w-full py-3 rounded-xl bg-hola-cocoa text-hola-cream font-bold text-sm shadow-sm active:scale-95 transition">Save Expense</button>
+        </form>
+    </div>
+
+    <!-- SKU FORM BOTTOM SHEET -->
+    <div id="skuSheet" class="sheet-overlay fixed inset-0 z-50 bg-hola-plum/50 flex items-end justify-center">
+        <form id="skuForm" class="sheet-panel w-full max-w-lg max-h-[90vh] overflow-y-auto bg-hola-card dark:bg-hola-darkCard rounded-t-3xl p-5 pb-safe space-y-3 border-t border-hola-lilac/40">
+            <div class="flex items-center justify-between">
+                <h3 id="skuSheetTitle" class="font-display text-lg font-bold">Add SKU</h3>
+                <button type="button" onclick="window.closeSheet('skuSheet')" class="w-8 h-8 rounded-full bg-hola-bg dark:bg-hola-darkBg flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input type="hidden" id="skuEditId">
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">SKU Code</label>
+                    <input id="skuCode" type="text" required placeholder="HC-100" class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Selling Price</label>
+                    <input id="skuPrice" type="number" step="0.01" min="0" required class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                </div>
+            </div>
+            <div>
+                <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Product Name</label>
+                <input id="skuName" type="text" required placeholder="Shea Hand Cream" class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Unit Cost</label>
+                    <input id="skuCost" type="number" step="0.01" min="0" required class="w-full mt-1 px-2.5 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Packaging</label>
+                    <input id="skuPack" type="number" step="0.01" min="0" value="0" class="w-full mt-1 px-2.5 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Var. Cost</label>
+                    <input id="skuVar" type="number" step="0.01" min="0" value="0" class="w-full mt-1 px-2.5 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Current Stock</label>
+                    <input id="skuStock" type="number" min="0" value="0" required class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-hola-plumMuted dark:text-hola-lilac">Reorder Level</label>
+                    <input id="skuReorder" type="number" min="0" value="10" required class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-hola-cocoa/25 dark:border-hola-darkBorder bg-transparent">
+                </div>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-hola-yellow text-hola-plum font-bold text-sm shadow-sm active:scale-95 transition">Save SKU</button>
+        </form>
+    </div>
+
+    <!-- Firebase SDK & PWA Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let db, auth, currentUser = null;
+        let workspaceCode = 'hola-hq';
+        let partnerName = 'Partner';
+        let currency = 'EGP';
+        let activeChannelFilter = 'ALL';
+        let activeRangeFilter = 'ALL';
+        let skus = [], sales = [], expenses = [], unsubs = [];
+        let revExpChart = null, channelChart = null;
+
+        const $ = (id) => document.getElementById(id);
+        const fmt = (n) => `${currency} ${Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+        const today = () => new Date().toISOString().split('T')[0];
+        const unitCostOf = (s) => Number(s?.unitCost || 0) + Number(s?.packCost || 0) + Number(s?.varCost || 0);
+
+        function toast(msg, type = 'ok') {
+            const el = document.createElement('div');
+            const bg = type === 'err' ? 'bg-hola-cocoa' : 'bg-hola-plum dark:bg-hola-lilac dark:text-hola-plum';
+            el.className = `${bg} text-hola-cream px-4 py-2.5 rounded-2xl shadow-lg text-xs font-bold text-center`;
+            el.textContent = msg;
+            $('toastBox').appendChild(el);
+            setTimeout(() => el.remove(), 2600);
+        }
+
+        // Bottom Sheet Controls
+        window.openSheet = (id) => $(id).classList.add('open');
+        window.closeSheet = (id) => $(id).classList.remove('open');
+        document.querySelectorAll('.sheet-overlay').forEach(ov => {
+            ov.addEventListener('click', (e) => { if (e.target === ov) ov.classList.remove('open'); });
+        });
+
+        window.openSaleSheet = () => {
+            $('saleForm').reset(); $('saleEditId').value = ''; $('saleDate').value = today();
+            $('saleSheetTitle').textContent = 'Add Order'; updateSalePrev(); window.openSheet('saleSheet');
+        };
+        window.openExpenseSheet = () => {
+            $('expenseForm').reset(); $('expEditId').value = ''; $('expDate').value = today();
+            $('expPaidBy').value = partnerName; $('expenseSheetTitle').textContent = 'Add Expense'; window.openSheet('expenseSheet');
+        };
+        window.openSkuSheet = () => {
+            $('skuForm').reset(); $('skuEditId').value = '';
+            $('skuSheetTitle').textContent = 'Add SKU'; window.openSheet('skuSheet');
+        };
+
+        // Firestore Helpers (Strict Path Rule)
+        const wsCol = (name) => collection(db, 'artifacts', appId, 'public', 'data', `hola_${workspaceCode}_${name}`);
+        const wsDoc = (name, id) => doc(db, 'artifacts', appId, 'public', 'data', `hola_${workspaceCode}_${name}`, id);
+
+        function subscribe() {
+            unsubs.forEach(u => u());
+            unsubs = [];
+            if (!currentUser || !db) return;
+            $('headerWorkspace').textContent = workspaceCode;
+            $('setWorkspaceCode').value = workspaceCode;
+            $('syncDot').className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+
+            unsubs.push(onSnapshot(wsCol('skus'), snap => {
+                skus = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.skuCode || '').localeCompare(b.skuCode || ''));
+                renderAll();
+            }, err => console.error(err)));
+
+            unsubs.push(onSnapshot(wsCol('sales'), snap => {
+                sales = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+                renderAll();
+            }, err => console.error(err)));
+
+            unsubs.push(onSnapshot(wsCol('expenses'), snap => {
+                expenses = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+                renderAll();
+            }, err => console.error(err)));
+        }
+
+        function filterByRange(items) {
+            if (activeRangeFilter === 'ALL') return items;
+            const now = new Date();
+            if (activeRangeFilter === 'MONTH') {
+                const prefix = now.toISOString().slice(0, 7);
+                return items.filter(i => (i.date || '').startsWith(prefix));
+            }
+            if (activeRangeFilter === 'WEEK') {
+                const d = new Date(now);
+                d.setDate(d.getDate() - 7);
+                const cutoff = d.toISOString().split('T')[0];
+                return items.filter(i => (i.date || '') >= cutoff);
+            }
+            return items;
+        }
+
+        function renderAll() {
+            const sel = $('saleSku');
+            const cur = sel.value;
+            sel.innerHTML = `<option value="">Select SKU...</option>` + skus.map(s => `<option value="${s.id}">${s.skuCode} — ${s.name} (${s.stock} left)</option>`).join('');
+            if (cur) sel.value = cur;
+
+            renderHome();
+            renderSales();
+            renderExpenses();
+            renderSkus();
+        }
+
+        function renderHome() {
+            const fSales = filterByRange(sales);
+            const fExpenses = filterByRange(expenses);
+            const rev = fSales.reduce((a, s) => a + Number(s.totalRevenue || 0), 0);
+            const cogs = fSales.reduce((a, s) => a + Number(s.totalCogs || 0), 0);
+            const opex = fExpenses.reduce((a, e) => a + Number(e.amount || 0), 0);
+            const totalCosts = cogs + opex;
+            const profit = rev - totalCosts;
+            const margin = rev > 0 ? (profit / rev) * 100 : 0;
+            const paidIn = fSales.filter(s => s.status === 'Paid').reduce((a, s) => a + Number(s.totalRevenue || 0), 0);
+            const paidOut = fExpenses.filter(e => e.status === 'Paid').reduce((a, e) => a + Number(e.amount || 0), 0);
+
+            $('kpiRev').textContent = fmt(rev);
+            $('kpiOrdersCount').textContent = `${fSales.length} order${fSales.length === 1 ? '' : 's'}`;
+            $('kpiProfit').textContent = fmt(profit);
+            $('kpiCostsSub').textContent = `Costs: ${fmt(totalCosts)}`;
+            $('kpiMargin').textContent = `${margin.toFixed(1)}%`;
+            $('kpiCash').textContent = fmt(paidIn - paidOut);
+
+            // Control Alerts
+            const alerts = [];
+            skus.forEach(s => {
+                const uc = unitCostOf(s);
+                const m = s.sellingPrice > 0 ? ((s.sellingPrice - uc) / s.sellingPrice) * 100 : 0;
+                if (Number(s.stock) <= Number(s.reorderLevel)) {
+                    alerts.push(`<div class="px-3 py-2 rounded-xl bg-hola-yellow/55 dark:bg-hola-yellow/20 text-hola-plum dark:text-hola-yellow border border-hola-cocoa/15 text-xs font-semibold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Low stock: <strong>${s.skuCode}</strong> (${s.stock} left)</div>`);
+                }
+                if (m < 35) {
+                    alerts.push(`<div class="px-3 py-2 rounded-xl bg-hola-cocoa/15 dark:bg-hola-cocoa/25 text-hola-plum dark:text-hola-cream border border-hola-cocoa/20 text-xs font-semibold"><i class="fa-solid fa-arrow-down mr-1"></i>Low margin: <strong>${s.skuCode}</strong> (${m.toFixed(0)}%)</div>`);
+                }
+            });
+            $('homeAlertsBox').classList.toggle('hidden', alerts.length === 0);
+            $('homeAlertsBox').innerHTML = alerts.slice(0, 3).join('');
+
+            // Recent Activity
+            const combined = [
+                ...sales.map(s => ({ type: 'sale', date: s.date, title: `${s.orderId} · ${s.skuCode} ×${s.qty}`, amt: s.totalRevenue, by: s.addedBy })),
+                ...expenses.map(e => ({ type: 'exp', date: e.date, title: `${e.category}: ${e.description}`, amt: e.amount, by: e.addedBy }))
+            ].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5);
+            $('recentActivityList').innerHTML = combined.length ? combined.map(x => `
+                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-hola-cocoa/10 dark:border-hola-darkBorder last:border-0">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${x.type === 'sale' ? 'bg-hola-lilac/35 text-hola-plum dark:text-hola-lilac' : 'bg-hola-yellow/55 text-hola-plum dark:bg-hola-yellow/20 dark:text-hola-yellow'}">
+                            <i class="fa-solid ${x.type === 'sale' ? 'fa-arrow-down' : 'fa-arrow-up'} text-[10px]"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-semibold truncate">${x.title}</div>
+                            <div class="text-[10px] text-hola-cocoa dark:text-hola-cream/55">${x.date} · ${x.by || 'Partner'}</div>
+                        </div>
+                    </div>
+                    <div class="font-display font-bold shrink-0 ${x.type === 'sale' ? 'text-hola-plum dark:text-hola-lilac' : 'text-hola-cocoa dark:text-hola-yellow'}">${x.type === 'sale' ? '+' : '-'}${fmt(x.amt)}</div>
+                </div>
+            `).join('') : '<p class="text-hola-cocoa/70 text-center py-2">Tap + to log your first HOLA entry.</p>';
+
+            renderCharts(fSales, fExpenses);
+        }
+
+        function renderCharts(fSales, fExpenses) {
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#FFFDF0' : '#3A2B42';
+            const gridColor = isDark ? 'rgba(197,167,214,0.12)' : 'rgba(138,101,107,0.14)';
+
+            const mMap = {};
+            fSales.forEach(s => {
+                const m = (s.date || '').slice(0, 7) || 'N/A';
+                if (!mMap[m]) mMap[m] = { r: 0, c: 0 };
+                mMap[m].r += Number(s.totalRevenue || 0);
+                mMap[m].c += Number(s.totalCogs || 0);
+            });
+            fExpenses.forEach(e => {
+                const m = (e.date || '').slice(0, 7) || 'N/A';
+                if (!mMap[m]) mMap[m] = { r: 0, c: 0 };
+                mMap[m].c += Number(e.amount || 0);
+            });
+            const labels = Object.keys(mMap).sort();
+
+            if (revExpChart) revExpChart.destroy();
+            revExpChart = new Chart($('revExpChart'), {
+                type: 'bar',
+                data: {
+                    labels: labels.length ? labels : ['No Data'],
+                    datasets: [
+                        { label: 'Revenue', data: labels.length ? labels.map(l => mMap[l].r) : [0], backgroundColor: '#C5A7D6', borderRadius: 8 },
+                        { label: 'Expenses & COGS', data: labels.length ? labels.map(l => mMap[l].c) : [0], backgroundColor: '#8A656B', borderRadius: 8 }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: textColor, boxWidth: 10, font: { size: 11 } } } },
+                    scales: { x: { ticks: { color: textColor, font: { size: 10 } }, grid: { display: false } }, y: { ticks: { color: textColor, font: { size: 10 } }, grid: { color: gridColor } } }
+                }
+            });
+
+            const chMap = {};
+            fSales.forEach(s => chMap[s.channel] = (chMap[s.channel] || 0) + Number(s.totalRevenue || 0));
+            const chKeys = Object.keys(chMap);
+            if (channelChart) channelChart.destroy();
+            channelChart = new Chart($('channelChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: chKeys.length ? chKeys : ['None'],
+                    datasets: [{
+                        data: chKeys.length ? chKeys.map(k => chMap[k]) : [1],
+                        backgroundColor: chKeys.length ? ['#C5A7D6', '#F8E89A', '#8A656B', '#6E547D', '#E2D0ED'] : ['#E5DFEB'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { color: textColor, boxWidth: 10, font: { size: 11 } } } }
+                }
+            });
+        }
+
+        function renderSales() {
+            const q = ($('salesSearch').value || '').toLowerCase();
+            const list = sales.filter(s => {
+                if (activeChannelFilter !== 'ALL' && s.channel !== activeChannelFilter) return false;
+                return `${s.orderId} ${s.skuCode} ${s.skuName} ${s.notes} ${s.addedBy}`.toLowerCase().includes(q);
+            });
+            $('salesCardList').innerHTML = list.length ? list.map(s => `
+                <div class="bg-hola-card dark:bg-hola-darkCard rounded-2xl p-3.5 border border-hola-cocoa/15 dark:border-hola-darkBorder shadow-sm space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-display font-bold text-sm">${s.orderId}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-hola-lilac/35 text-hola-plum dark:text-hola-cream">${s.channel}</span>
+                            </div>
+                            <div class="text-xs text-hola-cocoa dark:text-hola-cream/65 mt-0.5">${s.skuCode} &times; ${s.qty} · ${s.date}</div>
+                        </div>
+                        <button onclick="window.toggleSaleStatus('${s.id}', '${s.status}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold ${s.status === 'Paid' ? 'bg-hola-yellow text-hola-plum' : 'bg-hola-cocoa/15 text-hola-cocoa dark:text-hola-cream'}">${s.status}</button>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-hola-cocoa/10 dark:border-hola-darkBorder text-xs">
+                        <div>
+                            <span class="font-display font-extrabold text-sm">${fmt(s.totalRevenue)}</span>
+                            <span class="text-hola-plumMuted dark:text-hola-lilac font-semibold ml-2">Margin: ${fmt(s.margin)}</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-[10px] text-hola-cocoa/80">${s.addedBy || ''}</span>
+                            <button onclick="window.editSale('${s.id}')" class="text-hola-plumMuted dark:text-hola-lilac"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="window.deleteSale('${s.id}')" class="text-hola-cocoa"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('') : '<div class="text-center text-xs text-hola-cocoa/70 py-8">No orders found. Tap + to add one.</div>';
+        }
+
+        function renderExpenses() {
+            const recon = {};
+            expenses.forEach(e => recon[e.paidBy || 'Other'] = (recon[e.paidBy || 'Other'] || 0) + Number(e.amount || 0));
+            $('partnerReconList').innerHTML = Object.keys(recon).length
+                ? Object.entries(recon).map(([k, v]) => `<div class="px-3 py-1.5 rounded-xl bg-hola-cream dark:bg-hola-darkBg border border-hola-cocoa/15 text-xs"><strong>${k}:</strong> ${fmt(v)}</div>`).join('')
+                : '<span class="text-xs text-hola-cocoa/70">No expenses logged yet.</span>';
+
+            const q = ($('expensesSearch').value || '').toLowerCase();
+            const list = expenses.filter(e => `${e.category} ${e.description} ${e.paidBy}`.toLowerCase().includes(q));
+            $('expensesCardList').innerHTML = list.length ? list.map(e => `
+                <div class="bg-hola-card dark:bg-hola-darkCard rounded-2xl p-3.5 border border-hola-cocoa/15 dark:border-hola-darkBorder shadow-sm space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="font-bold text-sm">${e.description}</div>
+                            <div class="text-xs text-hola-cocoa dark:text-hola-cream/65 mt-0.5">${e.category} · Paid by <strong>${e.paidBy}</strong> · ${e.date}</div>
+                        </div>
+                        <div class="font-display font-extrabold text-sm text-hola-cocoa dark:text-hola-yellow shrink-0">${fmt(e.amount)}</div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-hola-cocoa/10 dark:border-hola-darkBorder text-[10px] text-hola-cocoa/80">
+                        <span>By ${e.addedBy || 'Partner'} · ${e.status}</span>
+                        <div class="flex items-center gap-3">
+                            <button onclick="window.editExp('${e.id}')" class="text-hola-plumMuted dark:text-hola-lilac text-xs"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="window.deleteExp('${e.id}')" class="text-hola-cocoa text-xs"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('') : '<div class="text-center text-xs text-hola-cocoa/70 py-8">No expenses found.</div>';
+        }
+
+        function renderSkus() {
+            $('skusCardList').innerHTML = skus.length ? skus.map(s => {
+                const uc = unitCostOf(s);
+                const profit = Number(s.sellingPrice) - uc;
+                const margin = s.sellingPrice > 0 ? (profit / s.sellingPrice) * 100 : 0;
+                const lowStock = Number(s.stock) <= Number(s.reorderLevel);
+                return `
+                <div class="bg-hola-card dark:bg-hola-darkCard rounded-2xl p-3.5 border border-hola-cocoa/15 dark:border-hola-darkBorder shadow-sm space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="font-display font-bold text-sm">${s.skuCode} · ${s.name}</div>
+                            <div class="text-[11px] text-hola-cocoa dark:text-hola-cream/65 mt-0.5">Cost: ${fmt(s.unitCost)} + Pack: ${fmt(s.packCost)} + Var: ${fmt(s.varCost)} = <strong>${fmt(uc)}</strong></div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${lowStock ? 'bg-hola-yellow text-hola-plum' : 'bg-hola-bg dark:bg-hola-darkBg text-hola-plumMuted dark:text-hola-cream'}">Stock: ${s.stock}</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-hola-cocoa/10 dark:border-hola-darkBorder text-xs">
+                        <div>
+                            <span class="font-display font-extrabold">${fmt(s.sellingPrice)}</span>
+                            <span class="ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold ${margin < 35 ? 'bg-hola-cocoa/20 text-hola-cocoa dark:text-hola-yellow' : 'bg-hola-lilac/35 text-hola-plum dark:text-hola-lilac'}">${margin.toFixed(0)}% margin</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button onclick="window.editSku('${s.id}')" class="text-hola-plumMuted dark:text-hola-lilac"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="window.deleteSku('${s.id}')" class="text-hola-cocoa"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('') : '<div class="text-center text-xs text-hola-cocoa/70 py-8">No SKUs yet. Load sample cosmetics data in Settings or tap +.</div>';
+        }
+
+        function updateSalePrev() {
+            const sku = skus.find(s => s.id === $('saleSku').value);
+            const qty = Number($('saleQty').value || 0);
+            const price = Number($('salePrice').value || 0);
+            const disc = Number($('saleDiscount').value || 0);
+            const rev = Math.max(0, qty * price - disc);
+            const cogs = sku ? qty * unitCostOf(sku) : 0;
+            $('prevRev').textContent = fmt(rev);
+            $('prevCogs').textContent = fmt(cogs);
+            $('prevMargin').textContent = fmt(rev - cogs);
+        }
+
+        function exportCSV(filename, headers, rows) {
+            const csv = [headers.join(','), ...rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+            a.download = filename; a.click();
+        }
+
+        function cycleCurrency() {
+            const list = ['EGP', 'USD', 'SAR'];
+            currency = list[(list.indexOf(currency) + 1) % list.length];
+            $('currencyBadge').textContent = currency;
+            $('setCurrency').value = currency;
+            renderAll();
+            toast(`Currency: ${currency}`);
+        }
+
+        function bindEvents() {
+            // Bottom Nav Switching
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const v = btn.dataset.view;
+                    document.querySelectorAll('.tab-btn').forEach(b => {
+                        b.classList.remove('text-hola-plum', 'dark:text-hola-yellow');
+                        b.classList.add('text-hola-cocoa/70', 'dark:text-hola-cream/50');
+                    });
+                    btn.classList.add('text-hola-plum', 'dark:text-hola-yellow');
+                    btn.classList.remove('text-hola-cocoa/70', 'dark:text-hola-cream/50');
+                    document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('hidden', p.id !== `view-${v}`));
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+
+            // Header toggles
+            $('currencyToggleBtn').addEventListener('click', cycleCurrency);
+            $('themeToggleBtn').addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                $('themeIcon').className = document.documentElement.classList.contains('dark') ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+                renderHome();
+            });
+
+            // FAB Quick Add
+            $('fabBtn').addEventListener('click', () => window.openSheet('quickAddSheet'));
+
+            // Home date range pills
+            document.querySelectorAll('.range-pill').forEach(p => {
+                p.addEventListener('click', () => {
+                    activeRangeFilter = p.dataset.range;
+                    document.querySelectorAll('.range-pill').forEach(x => {
+                        x.className = 'range-pill px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap bg-hola-card dark:bg-hola-darkCard border border-hola-cocoa/20 dark:border-hola-darkBorder text-hola-plumMuted dark:text-hola-cream/80';
+                    });
+                    p.className = 'range-pill px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap bg-hola-plum text-hola-cream dark:bg-hola-lilac dark:text-hola-plum';
+                    renderHome();
+                });
+            });
+
+            // Sales channel pills
+            document.querySelectorAll('.ch-pill').forEach(p => {
+                p.addEventListener('click', () => {
+                    activeChannelFilter = p.dataset.ch;
+                    document.querySelectorAll('.ch-pill').forEach(x => {
+                        x.className = 'ch-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-hola-card dark:bg-hola-darkCard border border-hola-cocoa/20 dark:border-hola-darkBorder text-hola-plumMuted dark:text-hola-cream/80';
+                    });
+                    p.className = 'ch-pill active px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-hola-plum text-hola-cream dark:bg-hola-lilac dark:text-hola-plum';
+                    renderSales();
+                });
+            });
+
+            $('salesSearch').addEventListener('input', renderSales);
+            $('expensesSearch').addEventListener('input', renderExpenses);
+
+            $('saleSku').addEventListener('change', () => {
+                const s = skus.find(x => x.id === $('saleSku').value);
+                if (s && !$('saleEditId').value) $('salePrice').value = s.sellingPrice;
+                updateSalePrev();
+            });
+            ['saleQty', 'salePrice', 'saleDiscount'].forEach(id => $(id).addEventListener('input', updateSalePrev));
+
+            // Save SKU
+            $('skuForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!currentUser) return;
+                const id = $('skuEditId').value;
+                const data = {
+                    skuCode: $('skuCode').value.trim(),
+                    name: $('skuName').value.trim(),
+                    unitCost: Number($('skuCost').value || 0),
+                    packCost: Number($('skuPack').value || 0),
+                    varCost: Number($('skuVar').value || 0),
+                    sellingPrice: Number($('skuPrice').value || 0),
+                    stock: Number($('skuStock').value || 0),
+                    reorderLevel: Number($('skuReorder').value || 0),
+                    addedBy: partnerName,
+                    updatedAt: new Date().toISOString()
+                };
+                if (id) await updateDoc(wsDoc('skus', id), data);
+                else await addDoc(wsCol('skus'), data);
+                window.closeSheet('skuSheet');
+                toast('SKU saved');
+            });
+
+            // Save Sale
+            $('saleForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!currentUser) return;
+                const id = $('saleEditId').value;
+                const skuId = $('saleSku').value;
+                const sku = skus.find(x => x.id === skuId);
+                if (!sku) return toast('Select a SKU', 'err');
+                const qty = Number($('saleQty').value || 0);
+                const price = Number($('salePrice').value || 0);
+                const discount = Number($('saleDiscount').value || 0);
+                const totalRevenue = Math.max(0, qty * price - discount);
+                const totalCogs = qty * unitCostOf(sku);
+                const data = {
+                    date: $('saleDate').value,
+                    orderId: $('saleOrderId').value.trim(),
+                    channel: $('saleChannel').value,
+                    skuId, skuCode: sku.skuCode, skuName: sku.name,
+                    qty, price, discount, totalRevenue, totalCogs, margin: totalRevenue - totalCogs,
+                    status: $('saleStatus').value,
+                    notes: $('saleNotes').value.trim(),
+                    addedBy: partnerName,
+                    updatedAt: new Date().toISOString()
+                };
+                if (id) {
+                    const prev = sales.find(x => x.id === id);
+                    await updateDoc(wsDoc('sales', id), data);
+                    if (prev && prev.skuId === skuId) {
+                        await updateDoc(wsDoc('skus', skuId), { stock: Math.max(0, Number(sku.stock) - (qty - Number(prev.qty))) });
+                    }
+                } else {
+                    await addDoc(wsCol('sales'), data);
+                    await updateDoc(wsDoc('skus', skuId), { stock: Math.max(0, Number(sku.stock) - qty) });
+                }
+                window.closeSheet('saleSheet');
+                toast('Order saved & stock updated');
+            });
+
+            // Save Expense
+            $('expenseForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!currentUser) return;
+                const id = $('expEditId').value;
+                const data = {
+                    date: $('expDate').value,
+                    category: $('expCategory').value,
+                    description: $('expDesc').value.trim(),
+                    amount: Number($('expAmount').value || 0),
+                    paidBy: $('expPaidBy').value.trim(),
+                    status: $('expStatus').value,
+                    addedBy: partnerName,
+                    updatedAt: new Date().toISOString()
+                };
+                if (id) await updateDoc(wsDoc('expenses', id), data);
+                else await addDoc(wsCol('expenses'), data);
+                window.closeSheet('expenseSheet');
+                toast('Expense saved');
+            });
+
+            // Settings
+            $('saveNameBtn').addEventListener('click', () => {
+                const n = $('setPartnerName').value.trim();
+                if (!n) return;
+                partnerName = n;
+                $('headerPartner').textContent = partnerName;
+                toast(`Name set to ${partnerName}`);
+            });
+            $('copyWsBtn').addEventListener('click', () => {
+                const i = $('setWorkspaceCode');
+                i.select();
+                document.execCommand('copy');
+                toast('Workspace code copied');
+            });
+            $('joinWsBtn').addEventListener('click', () => {
+                const c = $('setWorkspaceCode').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
+                if (!c) return toast('Invalid code', 'err');
+                workspaceCode = c;
+                subscribe();
+                toast(`Joined ${c}`);
+            });
+            $('setCurrency').addEventListener('change', (e) => {
+                currency = e.target.value;
+                $('currencyBadge').textContent = currency;
+                renderAll();
+                toast(`Currency set to ${currency}`);
+            });
+
+            // Exports
+            $('exportSalesBtn').addEventListener('click', () => exportCSV('hola_sales.csv', ['Date', 'Order', 'Channel', 'SKU', 'Qty', 'Revenue', 'COGS', 'Margin', 'Status'], sales.map(s => [s.date, s.orderId, s.channel, s.skuCode, s.qty, s.totalRevenue, s.totalCogs, s.margin, s.status])));
+            $('exportExpBtn').addEventListener('click', () => exportCSV('hola_expenses.csv', ['Date', 'Category', 'Description', 'Amount', 'PaidBy', 'Status'], expenses.map(e => [e.date, e.category, e.description, e.amount, e.paidBy, e.status])));
+            $('exportSkusBtn').addEventListener('click', () => exportCSV('hola_skus.csv', ['SKU', 'Name', 'UnitCost', 'PackCost', 'VarCost', 'Price', 'Stock', 'Reorder'], skus.map(s => [s.skuCode, s.name, s.unitCost, s.packCost, s.varCost, s.sellingPrice, s.stock, s.reorderLevel])));
+            $('exportJsonBtn').addEventListener('click', () => {
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([JSON.stringify({ brand: 'HOLA — By Heba', workspaceCode, currency, skus, sales, expenses }, null, 2)], { type: 'application/json' }));
+                a.download = `hola_backup_${workspaceCode}.json`; a.click();
+            });
+
+            // Sample Cosmetics Data
+            $('loadSampleBtn').addEventListener('click', async () => {
+                if (!currentUser) return;
+                const s1 = await addDoc(wsCol('skus'), { skuCode: 'HC-100', name: 'Lilac Shea Hand Cream', unitCost: 45, packCost: 15, varCost: 5, sellingPrice: 150, stock: 28, reorderLevel: 10, addedBy: partnerName });
+                const s2 = await addDoc(wsCol('skus'), { skuCode: 'BM-050', name: 'Vanilla Daisy Body Mist', unitCost: 110, packCost: 30, varCost: 10, sellingPrice: 310, stock: 6, reorderLevel: 10, addedBy: partnerName });
+                await addDoc(wsCol('skus'), { skuCode: 'SB-080', name: 'Honey Oat Soap Bar', unitCost: 22, packCost: 8, varCost: 2, sellingPrice: 80, stock: 42, reorderLevel: 12, addedBy: partnerName });
+                await addDoc(wsCol('sales'), { date: today(), orderId: 'HOLA-101', channel: 'Instagram', skuId: s1.id, skuCode: 'HC-100', skuName: 'Lilac Shea Hand Cream', qty: 3, price: 150, discount: 20, totalRevenue: 430, totalCogs: 195, margin: 235, status: 'Paid', notes: 'IG DM', addedBy: partnerName });
+                await addDoc(wsCol('sales'), { date: today(), orderId: 'HOLA-102', channel: 'TikTok', skuId: s2.id, skuCode: 'BM-050', skuName: 'Vanilla Daisy Body Mist', qty: 2, price: 310, discount: 0, totalRevenue: 620, totalCogs: 300, margin: 320, status: 'Paid', notes: 'TikTok order', addedBy: partnerName });
+                await addDoc(wsCol('expenses'), { date: today(), category: 'Ads', description: 'Instagram Launch Boost', amount: 250, paidBy: partnerName, status: 'Paid', addedBy: partnerName });
+                toast('HOLA sample data loaded');
+            });
+        }
+
+        // Global Action Handlers
+        window.toggleSaleStatus = async (id, cur) => {
+            await updateDoc(wsDoc('sales', id), { status: cur === 'Paid' ? 'Pending' : 'Paid' });
+            toast('Status updated');
+        };
+        window.editSale = (id) => {
+            const s = sales.find(x => x.id === id);
+            if (!s) return;
+            $('saleEditId').value = s.id; $('saleDate').value = s.date; $('saleOrderId').value = s.orderId;
+            $('saleChannel').value = s.channel; $('saleSku').value = s.skuId; $('saleQty').value = s.qty;
+            $('salePrice').value = s.price; $('saleDiscount').value = s.discount || 0;
+            $('saleStatus').value = s.status; $('saleNotes').value = s.notes || '';
+            $('saleSheetTitle').textContent = 'Edit Order'; updateSalePrev(); window.openSheet('saleSheet');
+        };
+        window.deleteSale = async (id) => {
+            const s = sales.find(x => x.id === id);
+            await deleteDoc(wsDoc('sales', id));
+            if (s?.skuId) {
+                const k = skus.find(x => x.id === s.skuId);
+                if (k) await updateDoc(wsDoc('skus', k.id), { stock: Number(k.stock || 0) + Number(s.qty || 0) });
+            }
+            toast('Order deleted');
+        };
+        window.editExp = (id) => {
+            const e = expenses.find(x => x.id === id);
+            if (!e) return;
+            $('expEditId').value = e.id; $('expDate').value = e.date; $('expCategory').value = e.category;
+            $('expDesc').value = e.description; $('expAmount').value = e.amount;
+            $('expPaidBy').value = e.paidBy; $('expStatus').value = e.status;
+            $('expenseSheetTitle').textContent = 'Edit Expense'; window.openSheet('expenseSheet');
+        };
+        window.deleteExp = async (id) => { await deleteDoc(wsDoc('expenses', id)); toast('Expense deleted'); };
+        window.editSku = (id) => {
+            const s = skus.find(x => x.id === id);
+            if (!s) return;
+            $('skuEditId').value = s.id; $('skuCode').value = s.skuCode; $('skuName').value = s.name;
+            $('skuCost').value = s.unitCost; $('skuPack').value = s.packCost; $('skuVar').value = s.varCost || 0;
+            $('skuPrice').value = s.sellingPrice; $('skuStock').value = s.stock; $('skuReorder').value = s.reorderLevel;
+            $('skuSheetTitle').textContent = 'Edit SKU'; window.openSheet('skuSheet');
+        };
+        window.deleteSku = async (id) => { await deleteDoc(wsDoc('skus', id)); toast('SKU deleted'); };
+
+        window.addEventListener('load', async () => {
+            bindEvents();
+            if (!firebaseConfig) return toast('Firebase config missing', 'err');
+            const app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+            const cred = (typeof __initial_auth_token !== 'undefined' && __initial_auth_token)
+                ? await signInWithCustomToken(auth, __initial_auth_token)
+                : await signInAnonymously(auth);
+            currentUser = cred.user;
+            $('fullUidText').textContent = currentUser.uid;
+            partnerName = `Partner-${currentUser.uid.slice(0, 4)}`;
+            $('headerPartner').textContent = partnerName;
+            $('setPartnerName').value = partnerName;
+            subscribe();
+        });
+    </script>
+</body>
+</html>
