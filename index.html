@@ -593,7 +593,15 @@
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const firebaseConfig = {
+  apiKey: "AIzaSyAJaFT9pLfvV3fQbowRSL18KrgsVXnIeb4",
+  authDomain: "hola-2309.firebaseapp.com",
+  projectId: "hola-2309",
+  storageBucket: "hola-2309.firebasestorage.app",
+  messagingSenderId: "358794747743",
+  appId: "1:358794747743:web:b56c83fbe9065e0cff60ea",
+  measurementId: "G-P3Q3KYQWTC"
+};
 
         let db, auth, currentUser = null;
         let workspaceCode = 'hola-hq';
